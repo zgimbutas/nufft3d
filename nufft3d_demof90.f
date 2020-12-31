@@ -12,7 +12,7 @@ c
       real*8 xj(mx),yj(mx),zj(mx)
       real *8 sk(mx),tk(mx),uk(mx)
       real*8 err,pi,eps,salg,ealg
-      real*8 t0,t1,second
+      real*8 t0,t1,t2,second,omp_get_wtime
       parameter (pi=3.141592653589793238462643383279502884197d0)
       complex*16 cj(mx),cj0(mx),cj1(mx)
       complex*16 fk0(mx),fk1(mx)
@@ -65,7 +65,12 @@ c     call 3D Type 1 method
 c     -----------------------
 c
          call dirft3d1(nj,xj,yj,zj,cj,iflag,ms,mt,mu,fk0)
+         t1=second()        
+c$         t1=omp_get_wtime()
          call nufft3d1f90(nj,xj,yj,zj,cj,iflag,eps,ms,mt,mu,fk1,ier)
+         t2=second()        
+c$         t2=omp_get_wtime()
+         write(*,*) 'time, gs=*',t2-t1
          print *, ' ier = ',ier
          call errcomp(fk0,fk1,ms*mt,err)
          print *, ' type 1 err = ',err
@@ -74,11 +79,17 @@ c     -----------------------
 c      call 3D Type 2 method
 c     -----------------------
          call dirft3d2(nj,xj,yj,zj,cj0,iflag,ms,mt,mu,fk0)
+         t1=second()        
+c$         t1=omp_get_wtime()
          call nufft3d2f90(nj,xj,yj,zj,cj1,iflag,eps,ms,mt,mu,fk1,ier)
+         t2=second()        
+c$         t2=omp_get_wtime()
+         write(*,*) 'time, gs=*',t2-t1
          print *, ' ier = ',ier
          call errcomp(cj0,cj1,nj,err)
          print *, ' type 2 err = ',err
 c
+ccc         cycle
 c     -----------------------
 c      call 3D Type3 method
 c     -----------------------
@@ -90,7 +101,13 @@ c     -----------------------
          enddo
 
          call dirft3d3(nj,xj,yj,zj,cj,iflag,nk,sk,tk,uk,fk0)
+
+         t1=second()        
+c$         t1=omp_get_wtime()
          call nufft3d3f90(nj,xj,yj,zj,cj,iflag,eps,nk,sk,tk,uk,fk1,ier)
+         t2=second()        
+c$         t2=omp_get_wtime()
+         write(*,*) 'time, gs=*',t2-t1
          print *, ' ier = ',ier
          call errcomp(fk0,fk1,nk,err)
          print *, ' type 3 err = ',err
