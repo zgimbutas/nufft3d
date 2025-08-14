@@ -1,4 +1,9 @@
-c
+cc Copyright (C) 2014: Vladimir Rokhlin
+cc
+cc This software is being released under a modified FreeBSD license
+cc (see COPYING in home directory).
+cc
+cc SPDX-License-Identifier: BSD-3-Clause-Modification
 ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
 c
 c
