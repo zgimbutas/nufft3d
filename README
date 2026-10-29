@@ -44,3 +44,7 @@ c  NUFFT 1.3 : Nov 28, 2011.
 c              Adjust parameters and constants for double/quad precision.
 c              Add Matlab/Octave wrappers and mex files.
 c
+compile_macos.sh builds the Octave (nufft3d.mex) and MATLAB (nufft3d.mexmaca64)
+MEX files on an Apple Silicon Mac (Homebrew octave and gcc, MATLAB R2024b).
+compile_linux.sh builds the Octave (nufft3d.mex) and, with MATLAB=<root>, the
+MATLAB (nufft3d.mexa64) MEX files on Linux x86-64 (needs mkoctfile: octave-dev).
